@@ -25,7 +25,10 @@ async def _ask(hass, hass_ws_client, entry, path, access_token=None) -> dict:
     await client.send_json_auto_id(
         {"type": "files_browser/download", "entry_id": entry.entry_id, "path": path}
     )
-    return await client.receive_json()
+    msg = await client.receive_json()
+    # Closed at once: a session revoked later would otherwise close it under the test.
+    await client.close()
+    return msg
 
 
 async def _url(hass, hass_ws_client, entry, path, access_token=None) -> str:

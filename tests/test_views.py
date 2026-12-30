@@ -23,6 +23,8 @@ async def _token(hass, hass_ws_client, entry, access_token=None) -> str:
     )
     await client.send_json_auto_id({"type": "files_browser/token", "entry_id": entry.entry_id})
     msg = await client.receive_json()
+    # Closed at once: a session revoked later would otherwise close it under the test.
+    await client.close()
     assert msg["success"], msg
     return msg["result"]["token"]
 
