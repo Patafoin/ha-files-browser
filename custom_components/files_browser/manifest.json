@@ -1,0 +1,23 @@
+{
+  "domain": "files_browser",
+  "name": "Files Browser",
+  "categories": [
+    "productivity_information.documents_photos"
+  ],
+  "codeowners": [
+    "@Patafoin"
+  ],
+  "config_flow": true,
+  "dependencies": [
+    "frontend",
+    "http",
+    "panel_custom",
+    "websocket_api"
+  ],
+  "documentation": "https://github.com/Patafoin/ha-files-browser",
+  "integration_type": "service",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/Patafoin/ha-files-browser/issues",
+  "requirements": [],
+  "version": "0.3.0"
+}
